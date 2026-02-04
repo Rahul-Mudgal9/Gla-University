@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GLA University ERP</title>
+<style>
+body{margin:0;font-family:Arial;background:#f4f4f4;}
+header{background:#b11226;color:white;padding:15px;text-align:center;font-size:22px;}
+.login-box{
+    width:300px;margin:80px auto;background:white;padding:20px;
+    box-shadow:0 0 10px gray;border-radius:5px;
+}
+input{width:100%;padding:10px;margin:10px 0;}
+button{width:100%;padding:10px;background:#b11226;color:white;border:none;}
+.dashboard{display:none;}
+.nav{
+    background:#222;color:white;padding:10px;display:flex;gap:10px;
+}
+.nav button{background:#444;border:none;color:white;padding:8px;}
+.tab{display:none;padding:20px;background:white;margin:10px;}
+table{width:100%;border-collapse:collapse;}
+th,td{border:1px solid #aaa;padding:8px;text-align:center;}
+.print{float:right;background:#b11226;color:white;padding:8px;border:none;}
+</style>
+</head>
+
+<body>
+
+<header>GLA UNIVERSITY – STUDENT ERP</header>
+
+<div class="login-box" id="login">
+<h3>Student Login</h3>
+<input type="text" id="roll" placeholder="Roll Number">
+<input type="password" id="pass" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="msg" style="color:red"></p>
+</div>
+
+<div class="dashboard" id="dash">
+
+<div class="nav">
+<button onclick="openTab('profile')">Profile</button>
+<button onclick="openTab('s1')">Sem 1</button>
+<button onclick="openTab('s2')">Sem 2</button>
+<button onclick="openTab('s3')">Sem 3</button>
+<button onclick="openTab('s4')">Sem 4</button>
+<button onclick="openTab('s5')">Sem 5</button>
+</div>
+
+<div class="tab" id="profile">
+<button class="print" onclick="window.print()">Print Profile</button>
+<h2>Student Profile</h2>
+<p><b>Name:</b> Rahul Mudgal</p>
+<p><b>Father:</b> Gajendra Mudgal</p>
+<p><b>Mother:</b> Sunita Mudgal</p>
+<p><b>Roll No:</b> 2315001762</p>
+<p><b>Program:</b> B.Tech – Computer Science & Engineering</p>
+<p><b>Mobile:</b> 9759880795</p>
+<p><b>Personal Email:</b> rahulmudgal@gmail.com</p>
+<p><b>College Email:</b> rahulmudgal@glau.ac.in</p>
+</div>
+
+<div class="tab" id="s1">
+<h2>Semester 1 – CGPA 6.55</h2>
+<table>
+<tr><th>Subject</th><th>Grade</th></tr>
+<tr><td>C Programming</td><td>B</td></tr>
+<tr><td>Maths-I</td><td>C</td></tr>
+<tr><td>Physics</td><td>B+</td></tr>
+<tr><td>English</td><td>A</td></tr>
+<tr><td>Electrical</td><td>C+</td></tr>
+<tr><td>Quant Aptitude</td><td>A-</td></tr>
+</table>
+</div>
+
+<div class="tab" id="s2">
+<h2>Semester 2 – CPI 6.66</h2>
+<table>
+<tr><th>Subject</th><th>Grade</th></tr>
+<tr><td>Data Structure</td><td>B</td></tr>
+<tr><td>Python</td><td>A</td></tr>
+<tr><td>DBMS</td><td>B+</td></tr>
+<tr><td>Maths-II</td><td>C</td></tr>
+<tr><td>Quant</td><td>A</td></tr>
+</table>
+</div>
+
+<div class="tab" id="s3">
+<h2>Semester 3 – CPI 6.49</h2>
+<table>
+<tr><th>Subject</th><th>Grade</th></tr>
+<tr><td>OS</td><td>B</td></tr>
+<tr><td>CN</td><td>B</td></tr>
+<tr><td>Java</td><td>A-</td></tr>
+<tr><td>Competitive Programming</td><td>B+</td></tr>
+</table>
+</div>
+
+<div class="tab" id="s4">
+<h2>Semester 4 – CPI 7.00</h2>
+<table>
+<tr><th>Subject</th><th>Grade</th></tr>
+<tr><td>DAA</td><td>A</td></tr>
+<tr><td>Microprocessor</td><td>B+</td></tr>
+<tr><td>Web Technology</td><td>A</td></tr>
+<tr><td>Full Stack</td><td>A-</td></tr>
+</table>
+</div>
+
+<div class="tab" id="s5">
+<h2>Semester 5 – CPI 6.97</h2>
+<table>
+<tr><th>Subject</th><th>Grade</th></tr>
+<tr><td>Machine Learning</td><td>A-</td></tr>
+<tr><td>Cloud Computing</td><td>B+</td></tr>
+<tr><td>Cyber Security</td><td>A</td></tr>
+<tr><td>Mini Project</td><td>A+</td></tr>
+</table>
+</div>
+
+</div>
+
+<script>
+function login(){
+    var r=document.getElementById("roll").value;
+    var p=document.getElementById("pass").value;
+    if(r=="2315001762" && p=="rahul123"){
+        document.getElementById("login").style.display="none";
+        document.getElementById("dash").style.display="block";
+        openTab("profile");
+    } else {
+        document.getElementById("msg").innerText="Invalid Login";
+    }
+}
+
+function openTab(t){
+    var tabs=document.getElementsByClassName("tab");
+    for(var i=0;i<tabs.length;i++) tabs[i].style.display="none";
+    document.getElementById(t).style.display="block";
+}
+</script>
+
+</body>
+</html>
